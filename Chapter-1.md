@@ -1,3 +1,4 @@
+The following are the code listings for Chapter 1.
 
 _Listing 1-1. Flawed implementation to locate largest value in list_  
 ```py
