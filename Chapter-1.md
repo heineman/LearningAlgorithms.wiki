@@ -1,5 +1,6 @@
 The following are the code listings for Chapter 1.
 
+***
 _Listing 1-1. Flawed implementation to locate largest value in list_  
 ```py
 def flawed(A):
@@ -12,3 +13,4 @@ def flawed(A):
 ❶ `my_max` is a variable that holds the maximum value; here `my_max` is initialized to `0`.  
 ❷ The `for` loop defines a variable `v` that iterates over each element in `A`. The `if` statement executes once for each value, `v`.  
 ❸ Update `my_max` if `v` is larger.  
+***
