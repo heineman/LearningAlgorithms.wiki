@@ -1,0 +1,1 @@
+All content drawn from [_Learning Algorithms: A Programmer’s Guide to Writing Better Code_](https://oreil.ly/learn-algorithms) (c) 2021
