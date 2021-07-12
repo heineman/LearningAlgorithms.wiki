@@ -47,3 +47,24 @@ def alternate(A):
 ❷ If `v` is smaller than another value, `x`, stop and record that `v` is not greatest.  
 ❸ If `v_is_largest` is `true`, return `v` since it is the maximum value in `A`.  
 ❹ If `A` is an empty list, return `None`.  
+***
+
+_Listing 1-4. Find two largest values by tweaking largest() approach_
+```py
+def largest_two(A):
+  my_max,second = A[:2]                ❶
+  if my_max < second:
+    my_max,second = second,my_max
+
+  for idx in range(2, len(A)):
+    if my_max < A[idx]:                ❷
+      my_max,second = A[idx],my_max
+    elif second < A[idx]:              ❸
+      second = A[idx]
+  return (my_max, second)
+```
+❶ Ensure `my_max` and `second` are the first two values from `A` in descending order.  
+❷ If `A[idx]` is a newly found maximum value, then set `my_max` to `A[idx]`, and [.keep-together]#`second`# becomes the old `my_max`.  
+❸ If `A[idx]` is larger than `second` (but smaller than `my_max`), only update `second`.  
+
+
