@@ -1,7 +1,15 @@
-The following are the code listings for Chapter 1. [Listing 1-9](#listing-1-9-a-linear-time-algorithm-to-compute-the-median-value-in-an-unordered-list)
+The following are the code listings for Chapter 1. 
+* [Listing 1-1. Flawed implementation to locate largest value in list](#listing-1-1-flawed-implementation-to-locate-largest-value-in-list)
+* [Listing 1-2. Correct function to find largest value in list](#listing-1-2-correct-function-to-find-largest-value-in-list)
+* [Listing 1-3. A different approach to locating largest value in A](#listing-1-3-a-different-approach-to-locating-largest-value-in-a)
+* [Listing 1-4. Find two largest values by tweaking largest() approach_](#listing-1-4-find-two-largest-values-by-tweaking-largest-approach)
+* [Listing 1-5. Three different approaches using Python utilities](#listing-1-5-three-different-approaches-using-python-utilities)
+* [Listing 1-6. Algorithm to find two largest values in A using tournament](#listing-1-6-algorithm-to-find-two-largest-values-in-a-using-tournament)
+* [Listing 1-8. Four different functions with different performance profiles](#listing-1-8-four-different-functions-with-different-performance-profiles)
+* [Listing 1-9. A linear-time algorithm to compute the median value in an unordered list](#listing-1-9-a-linear-time-algorithm-to-compute-the-median-value-in-an-unordered-list)
 
 ***
-_Listing 1-1. Flawed implementation to locate largest value in list_  
+### Listing 1-1. Flawed implementation to locate largest value in list
 ```py
 def flawed(A):
   my_max = 0        ❶
@@ -15,7 +23,7 @@ def flawed(A):
 ❸ Update `my_max` if `v` is larger.  
 ***
 
-_Listing 1-2. Correct function to find largest value in list_
+### Listing 1-2. Correct function to find largest value in list
 ```py
 def largest(A):
   my_max = A[0]                 ❶
@@ -29,7 +37,7 @@ def largest(A):
 ❸  Update `my_max` if the value in `A` at position `idx` is larger.
 ***
 
-_Listing 1-3. A different approach to locating largest value in A_
+### Listing 1-3. A different approach to locating largest value in A
 
 ```py
 def alternate(A):
@@ -49,7 +57,7 @@ def alternate(A):
 ❹ If `A` is an empty list, return `None`.  
 ***
 
-_Listing 1-4. Find two largest values by tweaking largest() approach_
+### Listing 1-4. Find two largest values by tweaking largest() approach
 ```py
 def largest_two(A):
   my_max,second = A[:2]                ❶
@@ -68,7 +76,7 @@ def largest_two(A):
 ❸ If `A[idx]` is larger than `second` (but smaller than `my_max`), only update `second`.  
 ***
 
-_Listing 1-5. Three different approaches using Python utilities_
+### Listing 1-5. Three different approaches using Python utilities
 ```py
 def sorting_two(A):
   return tuple(sorted(A, reverse=True)[:2])    ❶
@@ -97,7 +105,7 @@ def mutable_two(A):
 ❽ Restore `A` by inserting `my_max` to its original location.  
 ***
 
-_Listing 1-6. Algorithm to find two largest values in A using tournament_
+### Listing 1-6. Algorithm to find two largest values in A using tournament
 ```py
 ----
 def tournament_two(A):
@@ -149,7 +157,7 @@ def tournament_two(A):
 ❽ No more than `log`(N) – 1 additional invocations of less-than.  
 ***
 
-_Listing 1-8. Four different functions with different performance profiles_
+### Listing 1-8. Four different functions with different performance profiles
 ```py
 def is_palindrome1(w):
   """Create slice with negative step and confirm equality with w."""
