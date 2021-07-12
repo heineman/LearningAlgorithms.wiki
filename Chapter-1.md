@@ -166,8 +166,7 @@ def is_palindrome2(w):
 ```
 ***
 
-_Listing 1-9. A linear-time algorithm to compute the median value in an unordered
-list_
+### _Listing 1-9. A linear-time algorithm to compute the median value in an unordered list_
 ```py
 def partition(A, lo, hi, idx):
   """Partition using A[idx] as value."""
