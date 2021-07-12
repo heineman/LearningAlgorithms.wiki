@@ -1,4 +1,4 @@
-The following are the code listings for Chapter 1. [Listing 1-9](#Listing&nbsp;1-9)
+The following are the code listings for Chapter 1. [Listing 1-9](#listing-1-9)
 
 ***
 _Listing 1-1. Flawed implementation to locate largest value in list_  
