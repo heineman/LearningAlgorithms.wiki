@@ -5,6 +5,7 @@ The following are the code listings for Chapter 1.
 * [Listing 1-4. Find two largest values by tweaking largest() approach_](#listing-1-4-find-two-largest-values-by-tweaking-largest-approach)
 * [Listing 1-5. Three different approaches using Python utilities](#listing-1-5-three-different-approaches-using-python-utilities)
 * [Listing 1-6. Algorithm to find two largest values in A using tournament](#listing-1-6-algorithm-to-find-two-largest-values-in-a-using-tournament)
+* [Listing 1-7. Four different functions with different performance profiles](#listing-1-7-four-different-functions-with-different-performance-profiles)
 * [Listing 1-8. Four different functions with different performance profiles](#listing-1-8-four-different-functions-with-different-performance-profiles)
 * [Listing 1-9. A linear-time algorithm to compute the median value in an unordered list](#listing-1-9-a-linear-time-algorithm-to-compute-the-median-value-in-an-unordered-list)
 
@@ -156,6 +157,21 @@ def tournament_two(A):
 ❼ Initial candidate for second largest, but must check all others that lost to `largest` to find actual second largest.  
 ❽ No more than `log`(N) – 1 additional invocations of less-than.  
 ***
+
+### Listing 1-7. Four different functions with different performance profiles
+```py
+def f0(N):      def f1(N):            def f2(N):             def f3(N):
+  ct = 0          ct = 0                ct = 0                 ct = 0
+  ct = ct + 1     for i in range(N):    for i in range(N):     for i in range(N):
+  ct = ct + 1       ct = ct + 1           ct = ct + 1            for j in range(N):
+  return ct       return ct               ct = ct + 1              ct = ct + 1
+                                          ct = ct + 1          return ct
+                                          ct = ct + 1
+                                          ct = ct + 1
+                                          ct = ct + 1
+                                          ct = ct + 1
+                                        return ct
+```
 
 ### Listing 1-8. Four different functions with different performance profiles
 ```py
