@@ -66,5 +66,34 @@ def largest_two(A):
 ❶ Ensure `my_max` and `second` are the first two values from `A` in descending order.  
 ❷ If `A[idx]` is a newly found maximum value, then set `my_max` to `A[idx]`, and [.keep-together]#`second`# becomes the old `my_max`.  
 ❸ If `A[idx]` is larger than `second` (but smaller than `my_max`), only update `second`.  
+***
 
+_Listing 1-5. Three different approaches using Python utilities_
+```py
+def sorting_two(A):
+  return tuple(sorted(A, reverse=True)[:2])    ❶
+
+def double_two(A):
+  my_max = max(A)                              ❷
+  copy = list(A)
+  copy.remove(my_max)                          ❸
+  return (my_max, max(copy))                   ❹
+
+def mutable_two(A):
+  idx = max(range(len(A)), key=A.__getitem__)  ❺
+  my_max = A[index_max]                        ❻
+  del A[index_max]
+  second = max(A)                              ❼
+  A.insert(idx, my_max)                        ❽
+  return (my_max, second)
+```
+❶ Create a new list by sorting `A` in descending order and return its top two values.  
+❷ Use built-in `max`() function to find largest.  
+❸ Create a copy of the original `A`, and remove `my_max`.  
+❹ Return a tuple containing `my_max` and the largest value in `copy`.  
+❺ This Python trick finds the _index location_ of the maximum value in `A`, rather than the value itself.  
+❻ Record `my_max` value and delete it from `A`.  
+❼ Now find `max()` of remaining values.  
+❽ Restore `A` by inserting `my_max` to its original location.  
+***
 
