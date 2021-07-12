@@ -9,8 +9,9 @@ The following are the code listings for Chapter 1.
 * [Listing 1-8. Four different functions with different performance profiles](#listing-1-8-four-different-functions-with-different-performance-profiles)
 * [Listing 1-9. A linear-time algorithm to compute the median value in an unordered list](#listing-1-9-a-linear-time-algorithm-to-compute-the-median-value-in-an-unordered-list)
 * [Listing 1-10. A linear-time Counting Sort algorithm](#listing-1-10-a-linear-time-counting-sort-algorithm)
-
+* [Listing 1-11. Another attempt to try to compute two largest values in unordered list](#listing-1-11-another-attempt-to-try-to-compute-two-largest-values-in-unordered-list)
 ***
+
 ### Listing 1-1. Flawed implementation to locate largest value in list
 ```py
 def flawed(A):
@@ -23,7 +24,7 @@ def flawed(A):
 ❶ `my_max` is a variable that holds the maximum value; here `my_max` is initialized to `0`.  
 ❷ The `for` loop defines a variable `v` that iterates over each element in `A`. The `if` statement executes once for each value, `v`.  
 ❸ Update `my_max` if `v` is larger.  
-***
+
 
 ### Listing 1-2. Correct function to find largest value in list
 ```py
@@ -37,7 +38,7 @@ def largest(A):
 ❶ Set `my_max` to the first value in `A`, found at index position `0`.  
 ❷ `idx` takes on integer values from `1` up to, but not including, `len`(`A`).  
 ❸  Update `my_max` if the value in `A` at position `idx` is larger.
-***
+
 
 ### Listing 1-3. A different approach to locating largest value in A
 
@@ -57,7 +58,7 @@ def alternate(A):
 ❷ If `v` is smaller than another value, `x`, stop and record that `v` is not greatest.  
 ❸ If `v_is_largest` is `true`, return `v` since it is the maximum value in `A`.  
 ❹ If `A` is an empty list, return `None`.  
-***
+
 
 ### Listing 1-4. Find two largest values by tweaking largest() approach
 ```py
@@ -76,7 +77,7 @@ def largest_two(A):
 ❶ Ensure `my_max` and `second` are the first two values from `A` in descending order.  
 ❷ If `A[idx]` is a newly found maximum value, then set `my_max` to `A[idx]`, and [.keep-together]#`second`# becomes the old `my_max`.  
 ❸ If `A[idx]` is larger than `second` (but smaller than `my_max`), only update `second`.  
-***
+
 
 ### Listing 1-5. Three different approaches using Python utilities
 ```py
@@ -105,7 +106,7 @@ def mutable_two(A):
 ❻ Record `my_max` value and delete it from `A`.  
 ❼ Now find `max()` of remaining values.  
 ❽ Restore `A` by inserting `my_max` to its original location.  
-***
+
 
 ### Listing 1-6. Algorithm to find two largest values in A using tournament
 ```py
@@ -157,7 +158,7 @@ def tournament_two(A):
 ❻ Advance `m` by 2 to find next pair of winners. When `idx` reaches N – 1, `winner[m]` is largest.  
 ❼ Initial candidate for second largest, but must check all others that lost to `largest` to find actual second largest.  
 ❽ No more than `log`(N) – 1 additional invocations of less-than.  
-***
+
 
 ### Listing 1-7. Four different functions with different performance profiles
 ```py
@@ -255,4 +256,14 @@ def counting_sort(A, M):
       A[pos+idx] = v
     pos += counts[v]
     v += 1
+```
+
+### Listing 1-11. Another attempt to try to compute two largest values in unordered list
+```py
+def two_largest_attempt(A):
+  m1 = max(A[:len(A)//2])
+  m2 = max(A[len(A)//2:])
+  if m1 < m2:
+    return (m2, m1)
+  return (m1, m2)
 ```
