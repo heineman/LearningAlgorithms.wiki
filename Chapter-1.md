@@ -8,6 +8,7 @@ The following are the code listings for Chapter 1.
 * [Listing 1-7. Four different functions with different performance profiles](#listing-1-7-four-different-functions-with-different-performance-profiles)
 * [Listing 1-8. Four different functions with different performance profiles](#listing-1-8-four-different-functions-with-different-performance-profiles)
 * [Listing 1-9. A linear-time algorithm to compute the median value in an unordered list](#listing-1-9-a-linear-time-algorithm-to-compute-the-median-value-in-an-unordered-list)
+* [Listing 1-10. A linear-time Counting Sort algorithm](#listing-1-10-a-linear-time-counting-sort-algorithm)
 
 ***
 ### Listing 1-1. Flawed implementation to locate largest value in list
@@ -237,4 +238,21 @@ def linear_median(A):
     else:
       hi = j-1
   return A[lo]
+```
+
+### Listing 1-10. A linear-time Counting Sort algorithm
+
+```py
+def counting_sort(A, M):
+  counts = [0] * M
+  for v in A:
+    counts[v] += 1
+
+  pos = 0
+  v = 0
+  while pos < len(A):
+    for idx in range(counts[v]):
+      A[pos+idx] = v
+    pos += counts[v]
+    v += 1
 ```
