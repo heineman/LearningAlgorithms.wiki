@@ -1,4 +1,4 @@
-The following are the code listings for Chapter 1. [Listing 1-9](#listing-1-9)
+The following are the code listings for Chapter 1. [Listing 1-9](#listing-1-9-a-linear-time-algorithm-to-compute-the-median-value-in-an-unordered-list)
 
 ***
 _Listing 1-1. Flawed implementation to locate largest value in list_  
@@ -166,8 +166,7 @@ def is_palindrome2(w):
 ```
 ***
 
-### Listing 1-9
-_A linear-time algorithm to compute the median value in an unordered list_
+### Listing 1-9. A linear-time algorithm to compute the median value in an unordered list
 
 ```py
 def partition(A, lo, hi, idx):
