@@ -27,3 +27,23 @@ def largest(A):
 ❶ Set `my_max` to the first value in `A`, found at index position `0`.  
 ❷ `idx` takes on integer values from `1` up to, but not including, `len`(`A`).  
 ❸  Update `my_max` if the value in `A` at position `idx` is larger.
+***
+
+_Listing 1-3. A different approach to locating largest value in A_
+
+```py
+def alternate(A):
+  for v in A:
+    v_is_largest = True        ❶
+    for x in A:
+      if v < x:
+        v_is_largest = False   ❷
+        break
+    if v_is_largest:
+      return v                 ❸
+  return None                  ❹
+```
+❶ When iterating over `A`, assume each value, `v`, could be the largest.  
+❷ If `v` is smaller than another value, `x`, stop and record that `v` is not greatest.  
+❸ If `v_is_largest` is `true`, return `v` since it is the maximum value in `A`.  
+❹ If `A` is an empty list, return `None`.  
