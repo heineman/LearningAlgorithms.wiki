@@ -97,3 +97,54 @@ def mutable_two(A):
 ❽ Restore `A` by inserting `my_max` to its original location.  
 ***
 
+_Listing 1-6. Algorithm to find two largest values in A using tournament_
+```py
+----
+def tournament_two(A):
+  N = len(A)
+  winner = [None] * (N-1)          ❶
+  loser = [None] * (N-1)
+  prior = [-1] * (N-1)             ❷
+
+  idx = 0
+  for i in range(0, N, 2):         ❸
+    if A[i] < A[i+1]:
+      winner[idx] = A[i+1]
+      loser[idx] = A[i]
+    else:
+      winner[idx] = A[i]
+      loser[idx] = A[i+1]
+    idx += 1
+
+  m = 0                            ❹
+  while idx < N-1:
+    if winner[m] < winner[m+1]:    ❺
+      winner[idx] = winner[m+1]
+      loser[idx]  = winner[m]
+      prior[idx]  = m+1
+    else:
+      winner[idx] = winner[m]
+      loser[idx]  = winner[m+1]
+      prior[idx]  = m
+    m += 2                         ❻
+    idx += 1
+
+  largest = winner[m]
+  second = loser[m]                ❼
+  m = prior[m]
+  while m >= 0:
+    if second < loser[m]:          ❽
+      second = loser[m]
+    m = prior[m]
+
+  return (largest, second)
+```
+❶ These arrays store the winners and losers of match `idx`; there will be N–1 of them in the tournament.  
+❷ When a value advances in match `m`, `prior[m]` records earlier match, or `–1` when it was initial match.  
+❸ Initialize the first N/2 winner/loser pairs using N/2 invocations of less-than. These represent the matches in the lowest round.  
+❹ Pair up winners to find a new winner, and record  `prior` match index.  
+❺ An additional N/2 – 1 invocations of less-than are needed.  
+❻ Advance `m` by 2 to find next pair of winners. When `idx` reaches N – 1, `winner[m]` is largest.  
+❼ Initial candidate for second largest, but must check all others that lost to `largest` to find actual second largest.  
+❽ No more than `log`(N) – 1 additional invocations of less-than.  
+***
