@@ -1,5 +1,5 @@
 The following are the code listings for Chapter 1. 
-* [Listing 1-1. Flawed implementation to locate largest value in list](#listing-1-1-flawed-implementation-to-locate-largest-value-in-list) [[code]](https://github.com/heineman/LearningAlgorithms/blob/main/ch01/book.py#L39)
+* [Listing 1-1. Flawed implementation to locate largest value in list](#listing-1-1-flawed-implementation-to-locate-largest-value-in-list) [[code]](https://github.com/heineman/LearningAlgorithms/blob/5cb6197bddda47aa37fdb8daf0486c9a5849ff33/ch01/book.py#L39)
 * [Listing 1-2. Correct function to find largest value in list](#listing-1-2-correct-function-to-find-largest-value-in-list)
 * [Listing 1-3. A different approach to locating largest value in A](#listing-1-3-a-different-approach-to-locating-largest-value-in-a)
 * [Listing 1-4. Find two largest values by tweaking largest() approach_](#listing-1-4-find-two-largest-values-by-tweaking-largest-approach)
