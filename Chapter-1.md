@@ -139,7 +139,7 @@ def tournament_two(A):
 
   return (largest, second)
 ```
-❶ These arrays store the winners and losers of match `idx`; there will be N–1 of them in the tournament.  
+❶ These arrays store the winners and losers of match `idx`; there will be N – 1 of them in the tournament.  
 ❷ When a value advances in match `m`, `prior[m]` records earlier match, or `–1` when it was initial match.  
 ❸ Initialize the first N/2 winner/loser pairs using N/2 invocations of less-than. These represent the matches in the lowest round.  
 ❹ Pair up winners to find a new winner, and record  `prior` match index.  
@@ -148,3 +148,69 @@ def tournament_two(A):
 ❼ Initial candidate for second largest, but must check all others that lost to `largest` to find actual second largest.  
 ❽ No more than `log`(N) – 1 additional invocations of less-than.  
 ***
+
+_Listing 1-8. Four different functions with different performance profiles_
+```py
+def is_palindrome1(w):
+  """Create slice with negative step and confirm equality with w."""
+  return w[::-1] == w
+
+def is_palindrome2(w):
+  """Strip outermost characters if same, return false when mismatch."""
+  while len(w) > 1:
+    if w[0] != w[-1]:     # if mismatch, return False
+      return False
+    w = w[1:-1]           # strip characters on either end; repeat
+
+  return True             # must have been palindrome
+```
+***
+
+_Listing 1-9. A linear-time algorithm to compute the median value in an unordered
+list_
+```py
+def partition(A, lo, hi, idx):
+  """Partition using A[idx] as value."""
+  if lo == hi: return lo
+
+  A[idx],A[lo] = A[lo],A[idx]    # swap into position
+  i = lo
+  j = hi + 1
+  while True:
+    while True:
+      i += 1
+      if i == hi: break
+      if A[lo] < A[i]: break
+
+    while True:
+      j -= 1
+      if j == lo: break
+      if A[j] < A[lo]: break
+
+    if i >= j: break
+    A[i],A[j] = A[j],A[i]
+
+  A[lo],A[j] = A[j],A[lo]
+  return j
+
+def linear_median(A):
+  """
+  Efficient implementation that returns median value in arbitrary list,
+  assuming A has an odd number of values. Note this algorithm will
+  rearrange values in A.
+  """
+  lo = 0
+  hi = len(A) - 1
+  mid = hi // 2
+  while lo < hi:
+    idx = random.randint(lo, hi)     # select valid index randomly
+    j = partition(A, lo, hi, idx)
+
+    if j == mid:
+      return A[j]
+    if j < mid:
+      lo = j+1
+    else:
+      hi = j-1
+  return A[lo]
+```
