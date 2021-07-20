@@ -91,7 +91,7 @@ class Hashtable:
 ❸ The `put()` function locates the `entry` associated with the hash code for `k`, if present, and overwrites its value; otherwise it stores a new entry.  
 ❹ A collision occurs when two different keys map to the same bucket identified by its hash code value.
 
-### Listing 3-4.
+### Listing 3-4. Open addressing implementation of Hashtable
 ```py
 class Hashtable:
   def __init__(self, M=10):
