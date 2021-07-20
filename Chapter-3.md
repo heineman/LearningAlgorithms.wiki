@@ -5,6 +5,7 @@ Code
 * Listing 3-4. Open addressing implementation of Hashtable
 * Listing 3-5. LinkedEntry node structure to support linked list of (key, value) pairs
 * Listing 3-6. Separate chaining implementation of Hashtable
+* Listing 3-7. remove() function for separate chaining implementation of Hashtable
 
 ***
 
@@ -164,6 +165,34 @@ class Hashtable:
 ❶ Compute index position, `hc`, of linked list for hash code that could contain `k`.  
 ❷ Start with first node in the linked list.  
 ❸ Traverse `next` reference until you find entry whose `key` matches `k`.  
-❹ Overwrite value associated with `k`.
-❺ Prepend new node for (`k`, `v`) in `table[hc]` and increment count, `N`.
+❹ Overwrite value associated with `k`.  
+❺ Prepend new node for (`k`, `v`) in `table[hc]` and increment count, `N`.  
 ```
+
+### Listing 3-7. remove() function for separate chaining implementation of Hashtable
+```py
+def remove(self, k):
+  hc = hash(k) % self.M
+  entry = self.table[hc]             ❶
+  prev = None
+  while entry:                       ❷
+    if entry.key == k:               ❸
+      if prev:
+        prev.next = entry.next       ❹
+      else:
+        self.table[hc] = entry.next  ❺
+
+      self.N -= 1                    ❻
+      return entry.value
+
+    prev, entry = entry, entry.next  ❼
+
+  return None
+```
+❶ `self.table[hc]` refers to the first entry in the linked list associated with hash code `hc`.  
+❷ Continue iterating as long as there are entries in this linked list.  
+❸ Locate entry to remove by comparing target `k` with the `key` field for `entry`.  
+❹ When found, if there is a `prev` reference, link around `entry`, which removes it from the list.  
+❺ If there is no `prev` reference, then `entry` is first. Set the linked list at `self.table[hc]` to point to the second node in the linked list.  
+❻ Decrement count of entries, N. It is common to return the value associated with the entry being removed.  
+❼ If key is not found, continue iteration by setting `prev` to `entry` and advancing `entry` to the next entry.  
