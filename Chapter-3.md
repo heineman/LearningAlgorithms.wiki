@@ -174,7 +174,6 @@ class Hashtable:
 ❸ Traverse `next` reference until you find entry whose `key` matches `k`.  
 ❹ Overwrite value associated with `k`.  
 ❺ Prepend new node for (`k`, `v`) in `table[hc]` and increment count, `N`.  
-```
 
 ### Listing 3-7. remove() function for separate chaining implementation of Hashtable
 ```py
