@@ -2,6 +2,10 @@ Code
 * Listing 3-1. Code to print readable calendar for any month and year
 * Listing 3-2. Convert word to an integer assuming base 26
 * Listing 3-3. Ineffective hashtable implementation
+* Listing 3-4. Open addressing implementation of Hashtable
+* Listing 3-5. LinkedEntry node structure to support linked list of (key, value) pairs
+* Listing 3-6. Separate chaining implementation of Hashtable
+
 ***
 
 ### Listing 3-1. Code to print readable calendar for any month and year
@@ -78,3 +82,88 @@ class Hashtable:
 ❷ The `get()` function locates the `entry` associated with the hash code for `k` and returns its value, if present.  
 ❸ The `put()` function locates the `entry` associated with the hash code for `k`, if present, and overwrites its value; otherwise it stores a new entry.  
 ❹ A collision occurs when two different keys map to the same bucket identified by its hash code value.
+
+### Listing 3-4.
+```py
+class Hashtable:
+  def __init__(self, M=10):
+    self.table = [None] * M
+    self.M = M
+    self.N = 0
+
+  def get(self, k):
+    hc = hash(k) % self.M           ❶
+    while self.table[hc]:
+      if self.table[hc].key == k:   ❷
+        return self.table[hc].value
+      hc = (hc + 1) % self.M        ❸
+    return None                     ❹
+
+  def put(self, k, v):
+    hc = hash(k) % self.M           ❶
+    while self.table[hc]:
+      if self.table[hc].key == k:   ❺
+        self.table[hc].value = v
+        return
+      hc = (hc + 1) % self.M        ❸
+
+    if self.N >= self.M - 1:        ❻
+      raise RuntimeError ('Table is Full.')
+
+    self.table[hc] = Entry(k, v)    ❼
+    self.N += 1
+```
+❶ Start at the first bucket where an entry whose key is `k` could be.  
+❷ If found, return the value associated with `k`.  
+❸ Otherwise advance to the next bucket, wrapping around to 0 as needed.  
+❹ If `table[hc]` is empty, you know `k` is not in `table`.  
+❺ If found, update the value associated with the `Entry` for `k`.  
+❻ Once you've established that `k` is not in `table`, throw `RuntimeError` if `hc` is the last empty bucket.  
+❼ Create new `Entry` in `table[hc]` and update `N`, the count of keys.  
+
+### Listing 3-5. LinkedEntry node structure to support linked list of (key, value) pairs
+```py
+class LinkedEntry:
+  def __init__(self, k, v, rest=None):
+    self.key = k
+    self.value = v
+    self.next = rest      ❶
+----
+❶ `rest` is an optional argument, which allows the newly created node to link directly to an existing list pointed to by `rest`.  
+
+### Listing 3-6. Separate chaining implementation of Hashtable
+
+```py
+class Hashtable:
+  def __init__(self, M=10):
+    self.table = [None] * M
+    self.M = M
+    self.N = 0
+
+  def get(self, k):
+    hc = hash(k) % self.M       ❶
+    entry = self.table[hc]      ❷
+    while entry:
+      if entry.key == k:        ❸
+        return entry.value
+      entry = entry.next
+    return None
+
+  def put(self, k, v):
+    hc = hash(k) % self.M       ❶
+    entry = self.table[hc]      ❷
+    while entry:
+      if entry.key == k:        ❸
+        entry.value = v         ❹
+        return
+      entry = entry.next
+                                ❺
+    self.table[hc] = LinkedEntry(k, v, self.table[hc])  
+    self.N += 1
+```
+❶ Compute index position, `hc`, of linked list for hash code that could contain `k`.  
+❷ Start with first node in the linked list.  
+❸ Traverse `next` reference until you find entry whose `key` matches `k`.  
+❹ Overwrite value associated with `k`.
+❺ Prepend new node for (`k`, `v`) in `table[hc]` and increment count, `N`.
+```
