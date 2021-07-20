@@ -7,7 +7,13 @@ The following are the code listings for Chapter 3. [[book.py]](https://github.co
 * Listing 3-5. LinkedEntry node structure to support linked list of (key, value) pairs
 * Listing 3-6. Separate chaining implementation of Hashtable
 * Listing 3-7. remove() function for separate chaining implementation of Hashtable
-
+* Listing 3-8. Determine load_factor and threshold when creating DynamicHashtable
+* Listing 3-9. Revised put() method initiates resize()
+* Listing 3-10. Resize method to dynamically grow hashtable storage for separate chaining
+* Listing 3-11. Perfect hashtable for ten words from Shakespeare
+* Listing 3-12. Partial listing of perfect hash function for English dictionary
+* Listing 3-13. Iterate over all entries in a hashtable using Python generator function
+* Listing 3-14. ValueBadHash has a horrible hash() function
 ***
 
 ### Listing 3-1. Code to print readable calendar for any month and year
@@ -197,3 +203,117 @@ def remove(self, k):
 ❺ If there is no `prev` reference, then `entry` is first. Set the linked list at `self.table[hc]` to point to the second node in the linked list.  
 ❻ Decrement count of entries, N. It is common to return the value associated with the entry being removed.  
 ❼ If key is not found, continue iteration by setting `prev` to `entry` and advancing `entry` to the next entry.  
+
+### Listing 3-8. Determine load_factor and threshold when creating DynamicHashtable
+```py
+class DynamicHashtable:
+  def __init__(self, M=10):
+    self.table = [None] * M
+    self.M = M
+    self.N = 0
+
+    self.load_factor = 0.75
+    self.threshold = min(M * self.load_factor, M–1) ❶
+```
+❶ Ensure for M &#8804; 3 that threshold is no greater than M – 1.  
+
+### Listing 3-9. Revised put() method initiates resize()
+```py
+def put(self, k, v):
+  hc = hash(k) % self.M
+  entry = self.table[hc]
+  while entry:
+    if entry.key == k:
+      entry.value = v
+      return
+    entry = entry.next
+
+  self.table[hc] = LinkedEntry(k, v, self.table[hc])  ❶
+  self.N += 1
+
+  if self.N >= self.threshold:                        ❷
+    self.resize(2*self.M + 1)                         ❸
+```
+❶ Prepend new entry to the `table[hc]` linked list chain.  
+❷ Check whether N meets or exceeds `threshold` for resizing.  
+❸ Resize storage array into new array that is twice original size plus one.  
+
+### Listing 3-10. Resize method to dynamically grow hashtable storage for separate chaining
+```py
+def resize(self, new_size):
+  temp = DynamicHashtable(new_size)           ❶
+  for n in self.table:
+    while n:
+      temp.put(n.key, n.value)                ❷
+      n = n.next
+  self.table = temp.table                     ❸
+  self.M = temp.M                             ❹
+  self.threshold = self.load_factor * self.M
+```
+❶ Construct temporary `Hashtable` of desired new size.  
+❷ For each node in the linked list for a given bucket, take all nodes and rehash each entry into `temp`.  
+❸ Grab the storage array from `temp` and use for our own.  
+❹ Be sure to update our `M` and `threshold` values.  
+
+### Listing 3-11. Perfect hashtable for ten words from Shakespeare
+```py
+G = [0, 8, 1, 4, 7, 10, 2, 0, 9, 11, 1, 5]
+
+S1 = [9, 4, 8, 6, 6]
+S2 = [2, 10, 6, 3, 5]
+
+def hash_f(key, T):
+  return sum(T[i % 5] * ord(c) for i, c in enumerate(key)) % 12
+
+def perfect_hash(key):
+  return (G[hash_f(key, S1)] + G[hash_f(key, S2)]) % 12
+```
+
+### Listing 3-12. Partial listing of perfect hash function for English dictionary
+```py
+S1 =  [394429, 442829, 389061, 136566, 537577, 558931, 481136,
+       337378, 395026, 636436, 558331, 393947, 181052, 350962, 657918,
+       442256, 656403, 479021, 184627, 409466, 359189, 548390, 241079, 140332]
+S2 =  [14818, 548808, 42870, 468503, 590735, 445137, 97305,
+       627438, 8414, 453622, 218266, 510448, 76449, 521137, 259248, 371823,
+       577752, 34220, 325274, 162792, 528708, 545719, 333385, 14216]
+
+def hash_f(key, T):
+  return sum(T[i % 24] * ord(c) for i, c in enumerate(key)) % 667596
+
+def perfect_hash(key):
+  return (G[hash_f(key, S1)] + G[hash_f(key, S2)]) % 667596
+```
+
+### Listing 3-13. Iterate over all entries in a hashtable using Python generator function
+```py
+# Iterator for Open Addressing Hashtable
+def __iter__(self):
+  for entry in self.table:
+    if entry:                         ❶
+      yield (entry.key, entry.value)  ❷
+
+# Iterator for Separate Chaining Hashtable
+def __iter__(self):
+  for entry in self.table:
+    while entry:                      ❸
+      yield (entry.key, entry.value)  ❷
+      entry = entry.next              ❹
+```
+❶ Skip over table entries that are `None`.  
+❷ Generate a tuple containing the `key` and `value` using Python `yield`.  
+❸ As long as there is a linked list at this bucket, yield a tuple for each node.  
+❹ Set `entry` to the next entry in the linked list, or `None` if none are left.  
+
+### Listing 3-14. ValueBadHash has a horrible hash() function
+```py
+class ValueBadHash:
+  def __init__(self, v):
+    self.v = v
+
+  def __hash__(self):
+    return hash(self.v) % 4
+
+  def __eq__(self, other):
+    return (self.__class__ == other.__class__ and self.v == other.v)
+```
