@@ -1,12 +1,12 @@
 The following are the code listings for Chapter 2. [book.py](http://oreil.ly/learn-algorithms)
 
 * Listing 2-1. Calculate models based on partial data
-
+* Listing 2-2.  Binary Array Search
 
 
 ***
 
-## Listing 2-1. Calculate models based on partial data
+### Listing 2-1. Calculate models based on partial data
 
 ```py
 import numpy as np
@@ -22,4 +22,33 @@ ys = [0.063, 0.565, 5.946]
 # Coefficients are returned as first argument
 [(a,b), _]   = curve_fit(linear_model, np.array(xs), np.array(ys))
 print('Linear = {}*N + {}'.format(a, b))
+```
+
+### Listing 2-2.  Binary Array Search
+```py
+def binary_array_search(A, target):
+  lo = 0
+  hi = len(A) - 1            ❶
+
+  while lo <= hi:            ❷
+    mid = (lo + hi) // 2     ❸
+
+    if target < A[mid]:      ❹
+      hi = mid-1
+    elif target > A[mid]:    ❺
+      lo = mid+1
+    else:
+      return True            ❻
+
+  return False               ❼
+```
+
+❶ Set `lo` and `hi` to be inclusive within list index positions of 0 and pass:[<code>len(A)&ndash;1</code>].
+❷ Continue as long as there is at least one value to explore.
+❸ Find midpoint value, `A[mid]`, of remaining range `A[lo .. hi]`.
+❹ If `target` is smaller than `A[mid]`, continue looking to the _left_ of `mid`.
+❺ If `target` is larger than `A[mid]`, continue looking to the _right_ of `mid`.
+❻ If `target` is found, return `True`.
+❼ Once `lo` is greater than `hi`, there are no values remaining to search. Report that `target` is not in `A`.
+
 ```
