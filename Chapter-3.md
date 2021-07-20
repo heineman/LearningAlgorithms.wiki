@@ -1,19 +1,19 @@
 The following are the code listings for Chapter 3. [[book.py]](https://github.com/heineman/LearningAlgorithms/blob/main/ch03/book.py)
 
-* Listing 3-1. Code to print readable calendar for any month and year
-* Listing 3-2. Convert word to an integer assuming base 26
-* Listing 3-3. Ineffective hashtable implementation
-* Listing 3-4. Open addressing implementation of Hashtable
-* Listing 3-5. LinkedEntry node structure to support linked list of (key, value) pairs
-* Listing 3-6. Separate chaining implementation of Hashtable
-* Listing 3-7. remove() function for separate chaining implementation of Hashtable
-* Listing 3-8. Determine load_factor and threshold when creating DynamicHashtable
-* Listing 3-9. Revised put() method initiates resize()
-* Listing 3-10. Resize method to dynamically grow hashtable storage for separate chaining
-* Listing 3-11. Perfect hashtable for ten words from Shakespeare
-* Listing 3-12. Partial listing of perfect hash function for English dictionary
-* Listing 3-13. Iterate over all entries in a hashtable using Python generator function
-* Listing 3-14. ValueBadHash has a horrible hash() function
+* [Listing 3-1. Code to print readable calendar for any month and year](#listing-3-1-code-to-print-readable-calendar-for-any-month-and-year)
+* [Listing 3-2. Convert word to an integer assuming base 26](#listing-3-2-convert-word-to-an-integer-assuming-base-26)
+* [Listing 3-3. Ineffective hashtable implementation](#listing-3-3-ineffective-hashtable-implementation)
+* [Listing 3-4. Open addressing implementation of Hashtable](#listing-3-4-open-addressing-implementation-of-hashtable)
+* [Listing 3-5. LinkedEntry node structure to support linked list of (key, value) pairs](#listing-3-5-linkedentry-node-structure-to-support-linked-list-of-key-value-pairs)
+* [Listing 3-6. Separate chaining implementation of Hashtable](#listing-3-6-separate-chaining-implementation-of-hashtable)
+* [Listing 3-7. remove() function for separate chaining implementation of Hashtable](#listing-3-7-remove-function-for-separate-chaining-implementation-of-hashtable)
+* [Listing 3-8. Determine load_factor and threshold when creating DynamicHashtable](#listing-3-8-determine-load_factor-and-threshold-when-creating-dynamichashtable)
+* [Listing 3-9. Revised put() method initiates resize()](#listing-3-9-revised-put-method-initiates-resize)
+* [Listing 3-10. Resize method to dynamically grow hashtable storage for separate chaining](#listing-3-10-resize-method-to-dynamically-grow-hashtable-storage-for-separate-chaining)
+* [Listing 3-11. Perfect hashtable for ten words from Shakespeare](#listing-3-11-perfect-hashtable-for-ten-words-from-shakespeare)
+* [Listing 3-12. Partial listing of perfect hash function for English dictionary](#listing-3-12-partial-listing-of-perfect-hash-function-for-english-dictionary)
+* [Listing 3-13. Iterate over all entries in a hashtable using Python generator function](#listing-3-13-iterate-over-all-entries-in-a-hashtable-using-python-generator-function)
+* [Listing 3-14. ValueBadHash has a horrible hash() function](#listing-3-14-valuebadhash-has-a-horrible-hash-function)
 ***
 
 ### Listing 3-1. Code to print readable calendar for any month and year
