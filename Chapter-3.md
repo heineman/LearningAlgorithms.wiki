@@ -136,11 +136,10 @@ class LinkedEntry:
     self.key = k
     self.value = v
     self.next = rest      ❶
-----
+```
 ❶ `rest` is an optional argument, which allows the newly created node to link directly to an existing list pointed to by `rest`.  
 
 ### Listing 3-6. Separate chaining implementation of Hashtable
-
 ```py
 class Hashtable:
   def __init__(self, M=10):
