@@ -1,4 +1,5 @@
-Code
+The following are the code listings for Chapter 3. [[book.py]](https://github.com/heineman/LearningAlgorithms/blob/main/ch03/book.py)
+
 * Listing 3-1. Code to print readable calendar for any month and year
 * Listing 3-2. Convert word to an integer assuming base 26
 * Listing 3-3. Ineffective hashtable implementation
