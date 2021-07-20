@@ -1,4 +1,4 @@
-The following are the code listings for Chapter 2. [book.py](http://oreil.ly/learn-algorithms)
+The following are the code listings for Chapter 2. [[book.py]](https://github.com/heineman/LearningAlgorithms/blob/main/ch02/book.py)
 
 * [Listing 2-1. Calculate models based on partial data](#listing-2-1-calculate-models-based-on-partial-data)
 * [Listing 2-3. Binary Array Search](#listing-2-3-binary-array-search)
