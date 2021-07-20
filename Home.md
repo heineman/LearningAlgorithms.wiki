@@ -1,5 +1,5 @@
 The book contains a number of code listings, which I have extracted here for rapid review.
 
 [Chapter 1 : Problem Solving](https://github.com/heineman/LearningAlgorithms/wiki/Chapter-1)  
-[Chapter 2 : Analyzing Algorithms](https://github.com/heineman/LearningAlgorithms/wiki/Chapter-2)
+[Chapter 2 : Analyzing Algorithms](https://github.com/heineman/LearningAlgorithms/wiki/Chapter-2)  
 [Chapter 3 : Better Living Through Better Hashing](https://github.com/heineman/LearningAlgorithms/wiki/Chapter-3)
