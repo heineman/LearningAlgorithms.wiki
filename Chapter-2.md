@@ -1,7 +1,7 @@
 The following are the code listings for Chapter 2. [book.py](http://oreil.ly/learn-algorithms)
 
 * [Listing 2-1. Calculate models based on partial data](#listing-2-1-calculate-models-based-on-partial-data)
-* [Listing 2-3. Binary Array Search](#listing-2-3--binary-array-search)
+* [Listing 2-3. Binary Array Search](#listing-2-3-binary-array-search)
 * [Listing 2-4. Return location of target in A](#listing-2-4-return-location-of-target-in-a)
 * [Listing 2-5. Optimization that requires just a single value comparison](#listing-2-5-optimization-that-requires-just-a-single-value-comparison)
 * [Listing 2-6. Sample function to analyze](#listing-2-6-sample-function-to-analyze)
