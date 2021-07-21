@@ -1,8 +1,8 @@
 The following are the code listings for Chapter 4. [[book.py]](https://github.com/heineman/LearningAlgorithms/blob/main/ch04/book.py)
 
-* Listing 4-1. Linked list implementation of `Queue` data type
-* Listing 4-2. Heap implementation showing enqueue() and swim() methods
-* Listing 4-3. Heap implementation completed with dequeue() and sink() methods
+* [Listing 4-1. Linked list implementation of `Queue` data type](#listing-4-1-linked-list-implementation-of-queue-data-type)
+* [Listing 4-2. Heap implementation showing enqueue() and swim() methods](#listing-4-2-heap-implementation-showing-enqueue-and-swim-methods)
+* [Listing 4-3. Heap implementation completed with dequeue() and sink() methods](#listing-4-3-heap-implementation-completed-with-dequeue-and-sink-methods)
 
 ***
 
