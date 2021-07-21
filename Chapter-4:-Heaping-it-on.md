@@ -8,6 +8,11 @@ The following are the code listings for Chapter 4. [[book.py]](https://github.co
 
 ### Listing 4-1. Linked list implementation of `Queue` data type
 ```py
+class Node:
+  def __init__(self, val):
+    self.value = val
+    self.next = None
+
 class Queue:
   def __init__(self):
     self.first = None                     ❶
@@ -41,6 +46,11 @@ class Queue:
 ### Listing 4-2. Heap implementation showing enqueue() and swim() methods
 
 ```py
+class Entry:
+  def __init__(self, v, p):
+    self.value = v
+    self.priority = p
+
 class PQ:
   def less(self, i, j):                               ❶
     return self.storage[i].priority < self.storage[j].priority
