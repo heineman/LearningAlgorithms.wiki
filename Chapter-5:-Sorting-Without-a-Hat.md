@@ -1,15 +1,15 @@
 The following are the code listings for Chapter 5. [[book.py]](https://github.com/heineman/LearningAlgorithms/blob/main/ch05/book.py)
 
-* [Listing 5-1. Selection Sort]()
-* [Listing 5-2. Insertion Sort]()
-* [Listing 5-3. Providing a comparator function to a sorting algorithm]()
-* [Listing 5-4. Recursive implementation of factorial]()
-* [Listing 5-5. Recursive algorithm to find largest value in unordered list]()
-* [Listing 5-6. Idea for sorting recursively]()
-* [Listing 5-7. Recursive Merge Sort implementation]()
-* [Listing 5-8. Recursive Quicksort implementation]()
-* [Listing 5-9. Heap Sort implementation]()
-* [Listing 5-10. Basic Tim Sort implementation]()
+* [Listing 5-1. Selection Sort](#listing-5-1-selection-sort)
+* [Listing 5-2. Insertion Sort](#listing-5-2-insertion-sort)
+* [Listing 5-3. Providing a comparator function to a sorting algorithm](#listing-5-3-providing-a-comparator-function-to-a-sorting-algorithm)
+* [Listing 5-4. Recursive implementation of factorial](#listing-5-4-recursive-implementation-of-factorial)
+* [Listing 5-5. Recursive algorithm to find largest value in unordered list](#listing-5-5-recursive-algorithm-to-find-largest-value-in-unordered-list)
+* [Listing 5-6. Idea for sorting recursively](#listing-5-6-idea-for-sorting-recursively)
+* [Listing 5-7. Recursive Merge Sort implementation](#listing-5-7-recursive-merge-sort-implementation)
+* [Listing 5-8. Recursive Quicksort implementation](#listing-5-8-recursive-quicksort-implementation)
+* [Listing 5-9. Heap Sort implementation](#listing-5-9-heap-sort-implementation)
+* [Listing 5-10. Basic Tim Sort implementation](#listing-5-10-basic-tim-sort-implementation)
 
 ***
 ### Listing 5-1. Selection Sort
@@ -230,7 +230,7 @@ def tim_sort(A):
 ```
 ❶ Small arrays are sorted instead using Insertion Sort.  
 ❷ Compute `size`—a value typically between 32 and 64—to use for the length of the sub-arrays to be sorted.  
-❸ Use Insertion Sort to sort each sub-array `A[lo .. lo+size–1]`, handling special case when final sub-array is smaller.
+❸ Use Insertion Sort to sort each sub-array `A[lo .. lo+size–1]`, handling special case when final sub-array is smaller.  
 ❹ `merge()` uses extra storage equal in size to the original array.  
 ❺ Compute index positions for two sub-arrays to be merged, `A[lo .. mid]` and `A[mid+1 .. hi]`. Take special care with partial sub-arrays.  
 ❻ Merge sub-arrays together to sort `A[lo .. hi]` using `aux` for auxiliary storage.  
