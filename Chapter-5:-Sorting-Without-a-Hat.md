@@ -61,8 +61,8 @@ def fact(N):
     return 1
   return N * fact(N-1)   ❷
 ```
-❶ Base case: return 1 for `fact(1)` or any `N` &#8804; 1.
-❷ Recursive case: recursively compute `fact(N–1)` and multiply its result by `N`.
+❶ Base case: return 1 for `fact(1)` or any `N` &#8804; 1.  
+❷ Recursive case: recursively compute `fact(N–1)` and multiply its result by `N`.  
 
 ### Listing 5-5. Recursive algorithm to find largest value in unordered list
 ```py
