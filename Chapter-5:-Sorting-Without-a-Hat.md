@@ -9,6 +9,7 @@ The following are the code listings for Chapter 5. [[book.py]](https://github.co
 * [Listing 5-7. Recursive Merge Sort implementation]()
 * [Listing 5-8. Recursive Quicksort implementation]()
 * [Listing 5-9. Heap Sort implementation]()
+* [Listing 5-10. Basic Tim Sort implementation]()
 
 ***
 ### Listing 5-1. Selection Sort
@@ -205,3 +206,34 @@ class HeapSort:
 ❹ Dequeue maximum value by swapping with last value in heap.  
 ❺ Reduce size of heap by one for upcoming `sink()` to work.  
 ❻ Sink the newly swapped value into its proper location, which reestablishes the heap-ordered property.  
+
+### Listing 5-10. Basic Tim Sort implementation
+```py
+def tim_sort(A):
+  N = len(A)                                 ❶
+  if N < 64:
+    insertion_sort(A,0,N-1)
+    return
+
+  size = compute_min_run(N)                  ❷
+  for lo in range(0, N, size):               ❸
+    insertion_sort(A, lo, min(lo+size-1, N-1))
+
+  aux = [None]*N                             ❹
+  while size < N:
+    for lo in range(0, N, 2*size):
+      mid = min(lo + size - 1, N-1)          ❺
+      hi  = min(lo + 2*size - 1, N-1)
+      merge(A, lo, mid, hi, aux)             ❻
+
+    size = 2 * size                          ❼
+```
+❶ Small arrays are sorted instead using Insertion Sort.  
+❷ Compute `size`—a value typically between 32 and 64—to use for the length of the sub-arrays to be sorted.  
+❸ Use Insertion Sort to sort each sub-array `A[lo .. lo+size–1]`, handling special case when final sub-array is smaller.
+❹ `merge()` uses extra storage equal in size to the original array.  
+❺ Compute index positions for two sub-arrays to be merged, `A[lo .. mid]` and `A[mid+1 .. hi]`. Take special care with partial sub-arrays.  
+❻ Merge sub-arrays together to sort `A[lo .. hi]` using `aux` for auxiliary storage.  
+❼ Once all sub-arrays of length `size` are merged with another, prepare for next iteration through `while` loop to merge sub-arrays twice as large.  
+
+
