@@ -22,4 +22,19 @@ def selection_sort(A):
 ❸ If any `A[j]` < `A[min_index]`, then update `min_index` to remember index location for this newly discovered smallest value.  
 ❹ Swap `A[i]` with `A[min_index]` to ensure that `A[0 .. i]` is sorted.  
 
+### Listing 5-2. Insertion Sort
+```py
+def insertion_sort(A):
+  N = len(A)
+  for i in range(1,N):           ❶
+    for j in range(i,0,-1):      ❷
+      if A[j-1] <= A[j]:         ❸
+        break
+      A[j],A[j-1] = A[j-1],A[j]  ❹
+```
+❶ Before each pass through the `i` `for` loop, you know `A[0 .. i-1]` is sorted.
+❷ Decrement `j` from index location `i` back to 0 but not including 0.
+❸ If `A[j-1]` &#8804; `A[j]`, then `A[j]` has found its proper spot, so stop.
+❹ Otherwise, swap these out-of-order values.
+
 
