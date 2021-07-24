@@ -51,7 +51,7 @@ def insertion_sort_cmp(A, less=lambda one,two: one <= two):
       if less(A[j-1], A[j]):      ❶
         break
       A[j],A[j-1] = A[j-1],A[j]
-----
+```
 ❶ Determine sorting order using a provided comparator function, `less`. If `less(A[x],A[y])` is `True`, then `A[x]` should appear before `A[y]`.  
 
 ### Listing 5-4. Recursive implementation of factorial
@@ -146,8 +146,8 @@ def merge_sort(A):
 ❺ Set `left` and `right` to be the starting index positions of the corresponding sub-arrays.  
 ❻ When left sub-array is exhausted, take value from right sub-array.  
 ❼ When right sub-array is exhausted, take value from left sub-array.  
-❽ When right value is smaller than left value, take value from right sub-array.
-❾ When left value is smaller than or equal to right value, take value from left sub-array.
+❽ When right value is smaller than left value, take value from right sub-array.  
+❾ When left value is smaller than or equal to right value, take value from left sub-array.  
 ❿ Invoke the initial recursive call.  
 
 ### Listing 5-8. Recursive Quicksort implementation
@@ -168,10 +168,10 @@ def quick_sort(A):
 ```
 ❶ Base case: with 1 or fewer values, there is nothing to sort.  
 ❷ Choose `A[lo]` as the pivot value, `p`.  
-❸ Return `location` in `A` such that:
-* `A[location] = p`
-* All values in left sub-array `A[lo .. location–1]` are all &#8804; `p`
-* All values in right sub-array `A[location+1 .. hi]` are all &#8805; `p`
+❸ Return `location` in `A` such that:  
+* `A[location] = p`  
+* All values in left sub-array `A[lo .. location–1]` are all &#8804; `p`  
+* All values in right sub-array `A[location+1 .. hi]` are all &#8805; `p`   
 ❹ Recursive case: sort _in place_ left and right sub-arrays, since `p` is already in its proper sorted location, `A[location]`.  
-❽ Invoke the initial recursive call.
+❽ Invoke the initial recursive call.  
 
