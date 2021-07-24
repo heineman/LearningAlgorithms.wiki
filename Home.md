@@ -5,3 +5,4 @@ The book contains a number of code listings, which I have extracted here for rap
 [Chapter 2 : Analyzing Algorithms](https://github.com/heineman/LearningAlgorithms/wiki/Chapter-2)  
 [Chapter 3 : Better Living Through Better Hashing](https://github.com/heineman/LearningAlgorithms/wiki/Chapter-3)  
 [Chapter 4 : Heaping it on](https://github.com/heineman/LearningAlgorithms/wiki/Chapter-4)  
+[Chapter 5 : Heaping it on](https://github.com/heineman/LearningAlgorithms/wiki/Chapter-5)  
