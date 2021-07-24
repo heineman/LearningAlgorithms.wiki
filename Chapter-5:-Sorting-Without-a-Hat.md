@@ -164,7 +164,7 @@ def quick_sort(A):
     qsort(lo, location-1)                       ❹
     qsort(location+1, hi)
 
-  qsort(0, len(A)-1)                            ❽
+  qsort(0, len(A)-1)                            ❺
 ```
 ❶ Base case: with 1 or fewer values, there is nothing to sort.  
 ❷ Choose `A[lo]` as the pivot value, `p`.  
@@ -172,6 +172,7 @@ def quick_sort(A):
 * `A[location] = p`  
 * All values in left sub-array `A[lo .. location–1]` are all &#8804; `p`  
 * All values in right sub-array `A[location+1 .. hi]` are all &#8805; `p`   
+
 ❹ Recursive case: sort _in place_ left and right sub-arrays, since `p` is already in its proper sorted location, `A[location]`.  
-❽ Invoke the initial recursive call.  
+❺ Invoke the initial recursive call.  
 
