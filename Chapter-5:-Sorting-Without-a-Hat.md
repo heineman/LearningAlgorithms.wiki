@@ -8,6 +8,7 @@ The following are the code listings for Chapter 5. [[book.py]](https://github.co
 * [Listing 5-6. Idea for sorting recursively]()
 * [Listing 5-7. Recursive Merge Sort implementation]()
 * [Listing 5-8. Recursive Quicksort implementation]()
+* [Listing 5-9. Heap Sort implementation]()
 
 ***
 ### Listing 5-1. Selection Sort
@@ -176,3 +177,31 @@ def quick_sort(A):
 ❹ Recursive case: sort _in place_ left and right sub-arrays, since `p` is already in its proper sorted location, `A[location]`.  
 ❺ Invoke the initial recursive call.  
 
+### Listing 5-9. Heap Sort implementation
+```py
+class HeapSort:
+  def __init__(self, A):
+    self.A = A
+    self.N = len(A)
+
+    for k in range(self.N//2, 0, -1):      ❷
+      self.sink(k)
+
+  def sort(self):
+    while self.N > 1:                      ❸
+      self.swap(1, self.N)                 ❹
+      self.N -= 1                          ❺
+      self.sink(1)                         ❻
+
+  def less(self, i, j):
+    return self.A[i-1] < self.A[j-1]       ❶
+
+  def swap(self, i, j):
+    self.A[i-1],self.A[j-1] = self.A[j-1],self.A[i-1]
+```
+❶ To ensure that `i` // 2 computes the parent index location for `i`, both `less()` and `swap()` subtract 1 from `i` and `j`, as if they were using 1-based indexing.  
+❷ Convert array to be sorted, `A`,  into a max binary heap in bottom-up fashion, starting at `N`//2, the highest index position that has at least one child.  
+❸ The `while` loop continues as long as there are values to sort.  
+❹ Dequeue maximum value by swapping with last value in heap.  
+❺ Reduce size of heap by one for upcoming `sink()` to work.  
+❻ Sink the newly swapped value into its proper location, which reestablishes the heap-ordered property.  
