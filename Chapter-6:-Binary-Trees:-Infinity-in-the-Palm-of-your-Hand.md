@@ -1,22 +1,22 @@
 The following are the code listings for Chapter 6. [[book.py]](https://github.com/heineman/LearningAlgorithms/blob/main/ch06/book.py)
 
-* [Listing 6-1. Recursive and iterative functions to sum the values in a linked list]() 
-* [Listing 6-2. Expression data structure to represent mathematical expressions]()
-* [Listing 6-3. Structure of a binary search tree]()
-* [Listing 6-4. BinaryTree class to improve usability of binary search tree]()
-* [Listing 6-5. Determining whether a BinaryTree contains a value]()
-* [Listing 6-6. Removing minimum value]()
-* [Listing 6-7. Removing a value from a BinaryTree]()
-* [Listing 6-8. Generator that iterates over values in binary search tree in ascending order]()
-* [Listing 6-9. Structure of AVL binary node]()
-* [Listing 6-10. Modify _insert() to compute height properly]()
-* [Listing 6-11. Helper functions that choose appropriate rotation strategy]()
-* [Listing 6-12. Rotating nodes when an unbalanced node is detected]()
-* [Listing 6-13. Updating _remove() to maintain AVL property]()
-* [Listing 6-14. Updated BinaryNode when using binary tree to store symbol table]()
-* [Listing 6-15. Updated BinaryNode when using binary tree to store priority queue]()
-* [Listing 6-16. PQ class provides enqueue() and dequeue() functions]()
-* [Listing 6-17. Enhance the _insert() method to return description of what happened]()
+* [Listing 6-1. Recursive and iterative functions to sum the values in a linked list](#listing-6-1-recursive-and-iterative-functions-to-sum-the-values-in-a-linked-list) 
+* [Listing 6-2. Expression data structure to represent mathematical expressions](#listing-6-2-expression-data-structure-to-represent-mathematical-expressions)
+* [Listing 6-3. Structure of a binary search tree](#listing-6-3-structure-of-a-binary-search-tree)
+* [Listing 6-4. BinaryTree class to improve usability of binary search tree](#listing-6-4-binarytree-class-to-improve-usability-of-binary-search-tree)
+* [Listing 6-5. Determining whether a BinaryTree contains a value](#listing-6-5-determining-whether-a-binarytree-contains-a-value)
+* [Listing 6-6. Removing minimum value](#listing-6-6-removing-minimum-value)
+* [Listing 6-7. Removing a value from a BinaryTree](#listing-6-7-removing-a-value-from-a-binarytree)
+* [Listing 6-8. Generator that iterates over values in binary search tree in ascending order](#listing-6-8-generator-that-iterates-over-values-in-binary-search-tree-in-ascending-order)
+* [Listing 6-9. Structure of AVL binary node](#listing-6-9-structure-of-avl-binary-node)
+* [Listing 6-10. Modify _insert() to compute height properly](#listing-6-10-modify-_insert-to-compute-height-properly)
+* [Listing 6-11. Helper functions that choose appropriate rotation strategy](#listing-6-11-helper-functions-that-choose-appropriate-rotation-strategy)
+* [Listing 6-12. Rotating nodes when an unbalanced node is detected](#listing-6-12-rotating-nodes-when-an-unbalanced-node-is-detected)
+* [Listing 6-13. Updating _remove() to maintain AVL property](#listing-6-13-updating-_remove-to-maintain-avl-property)
+* [Listing 6-14. Updated BinaryNode when using binary tree to store symbol table](#listing-6-14-updated-binarynode-when-using-binary-tree-to-store-symbol-table)
+* [Listing 6-15. Updated BinaryNode when using binary tree to store priority queue](#listing-6-15-updated-binarynode-when-using-binary-tree-to-store-priority-queue)
+* [Listing 6-16. PQ class provides enqueue() and dequeue() functions](#listing-6-16-pq-class-provides-enqueue-and-dequeue-functions)
+* [Listing 6-17. Enhance the _insert() method to return description of what happened](#listing-6-17-enhance-the-_insert-method-to-return-description-of-what-happened)
 ***
 
 ### Listing 6-1. Recursive and iterative functions to sum the values in a linked list
@@ -112,7 +112,7 @@ class BinaryTree:
     return node                                  ❻
 ```
 ❶ `self.root` is the root node of the `BinaryTree` (or `None` if empty).  
-❷ Use `_insert()` helper function to insert `val` into tree rooted at `self.root`.
+❷ Use `_insert()` helper function to insert `val` into tree rooted at `self.root`.  
 ❸ Base case: to add `val` to an empty subtree, return a new `BinaryNode`.   
 ❹ If `val` is smaller than or equal to `node`'s value, set `node.left` to be the subtree that results when inserting `val` into subtree `node.left`.  
 ❺ If `val` is larger than `node` value, set `node.right` to be the subtree that results when inserting `val` into subtree `node.right`.  
